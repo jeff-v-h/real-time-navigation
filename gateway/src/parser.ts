@@ -5,7 +5,7 @@
 // maintains an internal buffer and extracts complete, CRC-validated packets
 // regardless of how the bytes arrived.
 
-import { TelemetryPacket, PACKET_SIZE, MAGIC_0, MAGIC_1, FixStatus } from './types.js';
+import { TelemetryPacket, PACKET_SIZE, MAGIC_0, MAGIC_1, FixStatus } from './types';
 
 // CRC-16/CCITT-XMODEM: poly=0x1021, init=0x0000, no reflection.
 // Covers bytes [0..PACKET_SIZE-3] (everything except the 2-byte crc16 field).

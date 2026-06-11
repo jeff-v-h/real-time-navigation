@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { StreamParser } from '../src/parser.js';
-import { PACKET_SIZE, MAGIC_0, MAGIC_1, TelemetryPacket } from '../src/types.js';
+import { StreamParser } from '../src/parser';
+import { PACKET_SIZE, MAGIC_0, MAGIC_1, TelemetryPacket } from '../src/types';
 
 // Build a valid 89-byte packet buffer from a partial NavState.
 function buildPacket(fields: Partial<TelemetryPacket> = {}): Buffer {

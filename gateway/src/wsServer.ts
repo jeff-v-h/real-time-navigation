@@ -10,7 +10,7 @@
 //   is managed on 'connection' / 'close' events — no polling.
 
 import { WebSocketServer, WebSocket } from 'ws';
-import { TelemetryPacket } from './types.js';
+import { TelemetryPacket } from './types';
 
 const BROADCAST_INTERVAL_MS = 33; // ~30 Hz
 const BACKPRESSURE_BYTES    = 16 * 1024;

@@ -7,9 +7,9 @@
 //     → WsServer (stage latest)
 //     → browser clients (JSON over WebSocket :8080, 30 Hz)
 
-import { TcpClient } from './tcpClient.js';
-import { StreamParser } from './parser.js';
-import { WsServer } from './wsServer.js';
+import { TcpClient } from './tcpClient';
+import { StreamParser } from './parser';
+import { WsServer } from './wsServer';
 
 const TCP_HOST = process.env.SIM_HOST ?? '127.0.0.1';
 const TCP_PORT = parseInt(process.env.SIM_PORT  ?? '5005', 10);
