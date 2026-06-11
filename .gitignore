@@ -1,0 +1,13 @@
+simulator/build/
+node_modules/
+dist/
+*.o
+*.a
+*.dSYM/
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+frontend/.vite/
+gateway/dist/
