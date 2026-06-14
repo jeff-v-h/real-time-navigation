@@ -2,7 +2,7 @@
 
 A live ground-station dashboard that mirrors the product surface of a navigation/inertial-sensor system. A C++ sensor simulator streams binary telemetry over TCP; a Node.js gateway reframes and fans out the data over WebSocket; a React dashboard renders it in real-time across three panels: attitude indicator, position track, and live sensor charts.
 
-Built as a portfolio piece for a role at a navigation/inertial-sensor company. Every layer is designed to be walked through in an interview: embedded-style C++ producer, event-driven Node.js bridge, and frontend-depth React with three distinct rendering problems.
+Demonstrates the full stack of a navigation/inertial-sensor system: embedded-style C++ producer, event-driven Node.js bridge, and frontend-depth React with three distinct rendering problems.
 
 ---
 
@@ -106,7 +106,7 @@ Full specification: [`docs/wire-format.md`](docs/wire-format.md)
 | Fixed-rate producer (100 Hz) | Mirrors embedded sensor reality; rate is decoupled from the UI |
 | Sync word + CRC reframing | Robust to TCP fragmentation; survives partial reads and line noise |
 | Downsampling at the gateway (not the browser) | One place to control fan-out rate; protects DOM regardless of client count |
-| NED frame, ZYX quaternion | Aviation standard; avoids gimbal lock; interview-relevant convention |
+| NED frame, ZYX quaternion | Aviation standard; avoids gimbal lock |
 | POSIX sockets only in C++ | No external deps; builds anywhere with CMake; single-threaded matches embedded device model |
 | Flat-earth projection in PositionMap | Accurate to ~1 m for tracks under 50 km; zero external dependency |
 | `history` in `useRef` not `useState` | 1800-entry ring buffer: only chart updates need it, not every 30 Hz render |
@@ -126,7 +126,7 @@ Full specification: [`docs/wire-format.md`](docs/wire-format.md)
 ## Limitations & Next Steps
 
 - **Single TCP client** — matches an embedded device (one sensor, one connection). Multiple clients would need a demux layer.
-- **No sensor fusion** — the quaternion is the simulator's "true state", not estimated from the noisy IMU. A complementary filter or Kalman filter would be the natural next step (and a strong portfolio addition for a navigation role).
+- **No sensor fusion** — the quaternion is the simulator's "true state", not estimated from the noisy IMU. A complementary filter or Kalman filter would be the natural next step.
 - **Flat-earth diverges beyond ~50 km** — swap in MapLibre GL for real-map display with no API key (open raster tiles or PMTiles).
 - **Gyro rates are bias+noise only** — a full implementation would compute true angular velocity from consecutive quaternion states using the kinematic equations.
 - **No record/replay** — capturing the stream to a file and replaying it would make the demo deterministic for presentations.
